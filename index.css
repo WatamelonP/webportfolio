@@ -74,6 +74,10 @@ body::before {
   text-decoration: none;
 }
 
+.nav-links {
+  display: flex;
+}
+
 .nav-links a {
   color: var(--text-muted);
   text-decoration: none;
@@ -88,7 +92,77 @@ body::before {
   color: var(--text-primary);
 }
 
-	.btn-video {
+/* ── Hamburger button ── */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  z-index: 101;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile nav ── */
+@media (max-width: 767px) {
+  .main-nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: center;
+    padding: 5rem 2rem 2rem;
+    gap: 1.5rem;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    z-index: 99;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    margin-left: 0;
+    font-size: 1rem;
+  }
+}
+
+.btn-video {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -103,17 +177,17 @@ body::before {
   transition: color 0.2s;
 }
 
-.btn-video:hover { 
-  color: var(--accent); 
+.btn-video:hover {
+  color: var(--accent);
 }
 
 .btn-video .play-icon {
-  width: 22px; 
+  width: 22px;
   height: 22px;
   border: 1px solid currentColor;
   border-radius: 4px;
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
   justify-content: center;
   font-size: 0.6rem;
 }
