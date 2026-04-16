@@ -93,6 +93,10 @@ body::before {
 }
 
 /* ── Hamburger button ── */
+.nav-toggle-checkbox {
+  display: none;
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -114,15 +118,15 @@ body::before {
   transition: transform 0.25s, opacity 0.25s;
 }
 
-.nav-toggle.open span:nth-child(1) {
+.nav-toggle-checkbox:checked ~ .nav-toggle span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
 
-.nav-toggle.open span:nth-child(2) {
+.nav-toggle-checkbox:checked ~ .nav-toggle span:nth-child(2) {
   opacity: 0;
 }
 
-.nav-toggle.open span:nth-child(3) {
+.nav-toggle-checkbox:checked ~ .nav-toggle span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
 
@@ -152,7 +156,7 @@ body::before {
     z-index: 99;
   }
 
-  .nav-links.open {
+  .nav-toggle-checkbox:checked ~ .nav-links {
     transform: translateY(0);
   }
 
